@@ -63,8 +63,8 @@
           mobileWarning.style.display = "none";
         }, 5000);
       } else {
-        canvas.style.width = "1280px";
-        canvas.style.height = "720px";
+        canvas.style.width = "100vw";
+        canvas.style.height = "100vh";
       }
       loadingBar.style.display = "block";
 
@@ -84,6 +84,15 @@
           fullscreenButton.onclick = () => {
             unityInstance.SetFullscreen(1);
           };
+          const enterFullscreen = () => {
+            unityInstance.SetFullscreen(1);
+          };
+
+          // Attempt immediately after load. Browsers that require a direct
+          // user gesture will enter fullscreen on the user's first interaction.
+          enterFullscreen();
+          document.addEventListener("pointerdown", enterFullscreen, { once: true });
+          document.addEventListener("keydown", enterFullscreen, { once: true });
         });
         } catch (error) {
           console.error(error);
